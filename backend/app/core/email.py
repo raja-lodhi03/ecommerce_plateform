@@ -45,3 +45,14 @@ def send_otp_email(to: str, name: str, otp: str, purpose_label: str) -> None:
         f"Hi {name},\n\nYour one-time code for {purpose_label} is: {otp}\n\n"
         f"It is valid for {settings.otp_expiry_minutes} minutes. Never share this code with anyone.\n",
     )
+
+def send_seller_welcome(to: str, name: str, seller_id: str, temp_password: str) -> None:
+    send_email(
+        to,
+        "Your seller account is ready",
+        f"Hi {name},\n\nAn administrator created a seller account for you.\n\n"
+        f"Seller ID: {seller_id}\nLogin email: {to}\nTemporary password: {temp_password}\n\n"
+        f"Log in at {settings.frontend_url}/login. We will also email you a one-time code at every login.\n"
+        f"You must change this temporary password the first time you log in.\n",
+    )
+

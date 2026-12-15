@@ -55,3 +55,12 @@ def create_access_token(user_id: str, role: str) -> str:
 def decode_access_token(token: str) -> dict:
     """Raises jwt.PyJWTError if the token is invalid, tampered with or expired."""
     return jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
+
+# ---------- Temporary password (for seller accounts created by the admin) ----------
+def generate_temp_password(length: int = 10) -> str:
+    letters = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ"  # no look-alikes (l, I, O, 0, 1)
+    digits = "23456789"
+    chars = [secrets.choice(letters), secrets.choice(digits)]
+    chars += [secrets.choice(letters + digits) for _ in range(length - 2)]
+    secrets.SystemRandom().shuffle(chars)
+    return "".join(chars)

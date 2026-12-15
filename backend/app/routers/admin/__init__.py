@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends
 
 from app.core.deps import require_admin
+from app.routers.admin import categories, coupons, customers, sellers
 
-# Every endpoint added to this router is protected automatically.
-# Later: router.include_router(some_module.router)
-router = APIRouter(prefix="/api/admin", tags=["Admin"], dependencies=[Depends(require_admin)])
+# One line protects EVERY endpoint in the admin area
+router = APIRouter(prefix="/api/admin", dependencies=[Depends(require_admin)])
 
-
-@router.get("/ping")  # TEMPORARY: used to test role checks, delete in Phase 4
-def ping():
-    return {"ok": True, "area": "admin"}
+router.include_router(sellers.router)
+router.include_router(customers.router)
+router.include_router(categories.router)
+router.include_router(coupons.router)
